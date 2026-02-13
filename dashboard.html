@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spam-Scam Intelligence Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: rgba(17, 24, 39, 0.7);
+            --bg-glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.06);
+            --text-primary: #e5e7eb;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            --gradient-brand: linear-gradient(135deg, #3b82f6, #06b6d4);
+            --gradient-danger: linear-gradient(135deg, #ef4444, #f97316);
+            --gradient-safe: linear-gradient(135deg, #10b981, #06b6d4);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-glow-1 {
+            top: -200px;
+            left: -100px;
+            background: var(--accent-blue);
+        }
+
+        .bg-glow-2 {
+            bottom: -200px;
+            right: -100px;
+            background: var(--accent-purple);
+        }
+
+        .app-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--gradient-brand);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: 700;
+            background: var(--gradient-brand);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: 99px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            backdrop-filter: blur(20px);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .stat-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            backdrop-filter: blur(20px);
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .panel-title {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .panel-body {
+            padding: 22px;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        textarea,
+        select,
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus,
+        select:focus,
+        input[type="text"]:focus {
+            border-color: var(--accent-blue);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn-analyze {
+            width: 100%;
+            padding: 14px;
+            background: var(--gradient-brand);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .btn-analyze:hover {
+            opacity: 0.9;
+        }
+
+        .btn-analyze:active {
+            transform: scale(0.98);
+        }
+
+        .btn-analyze:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .result-area {
+            display: none;
+        }
+
+        .result-area.active {
+            display: block;
+        }
+
+        .risk-meter {
+            position: relative;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 99px;
+            margin: 16px 0;
+            overflow: hidden;
+        }
+
+        .risk-meter-fill {
+            height: 100%;
+            border-radius: 99px;
+            transition: width 0.8s ease, background 0.8s ease;
+        }
+
+        .verdict-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 99px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .verdict-CRITICAL,
+        .verdict-HIGH {
+            background: rgba(239, 68, 68, 0.12);
+            color: var(--accent-red);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .verdict-MEDIUM {
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--accent-amber);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .verdict-LOW {
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--accent-green);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .score-display {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 4px;
+        }
+
+        .score-label {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .reason-list {
+            list-style: none;
+        }
+
+        .reason-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .reason-item:last-child {
+            border-bottom: none;
+        }
+
+        .reason-category {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .cat-language_analysis {
+            background: rgba(139, 92, 246, 0.15);
+            color: var(--accent-purple);
+        }
+
+        .cat-sender_behavior {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-amber);
+        }
+
+        .cat-url_analysis {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--accent-red);
+        }
+
+        .cat-campaign_intelligence {
+            background: rgba(6, 182, 212, 0.15);
+            color: var(--accent-cyan);
+        }
+
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .breakdown-item {
+            background: var(--bg-glass);
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .breakdown-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .breakdown-value {
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .containment-list {
+            list-style: none;
+        }
+
+        .containment-item {
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-amber);
+            background: rgba(245, 158, 11, 0.05);
+            font-size: 13px;
+        }
+
+        .containment-item.priority-immediate {
+            border-left-color: var(--accent-red);
+            background: rgba(239, 68, 68, 0.05);
+        }
+
+        .containment-item.priority-high {
+            border-left-color: var(--accent-amber);
+        }
+
+        .containment-item.priority-low {
+            border-left-color: var(--accent-green);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .guidance-item {
+            padding: 10px 14px;
+            margin-bottom: 6px;
+            border-radius: 8px;
+            background: rgba(59, 130, 246, 0.05);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .feedback-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .btn-feedback {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--bg-glass);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-feedback:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-feedback.spam:hover {
+            border-color: var(--accent-red);
+            color: var(--accent-red);
+        }
+
+        .btn-feedback.safe:hover {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .btn-feedback:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .history-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-message {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .history-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+        }
+
+        .history-score {
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .campaign-section {
+            margin-top: 24px;
+        }
+
+        .campaign-card {
+            background: var(--bg-glass);
+            border: 1px solid rgba(6, 182, 212, 0.15);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 10px;
+        }
+
+        .campaign-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .campaign-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-cyan);
+        }
+
+        .campaign-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .model-badge {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 99px;
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--accent-purple);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .action-badge {
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .action-ALLOW {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+        }
+
+        .action-SOFT_WARN {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent-amber);
+        }
+
+        .action-HARD_BLOCK {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--accent-red);
+        }
+
+        .action-ESCALATE {
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--accent-purple);
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tab-bar {
+            display: flex;
+            gap: 4px;
+            background: var(--bg-glass);
+            border-radius: 10px;
+            padding: 4px;
+            margin-bottom: 16px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 8px 12px;
+            background: none;
+            border: none;
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .rl-info {
+            margin-top: 12px;
+            padding: 12px;
+            background: var(--bg-glass);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .rl-info-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-purple);
+            margin-bottom: 8px;
+        }
+
+        .q-values {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .q-value-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .q-value-item span:last-child {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-container">
+        <header>
+            <div class="logo-area">
+                <div class="logo-icon">SI</div>
+                <div class="logo-text">
+                    <h1>Spam-Scam Intelligence Platform</h1>
+                    <p>Multi-layer adaptive threat detection</p>
+                </div>
+            </div>
+            <div class="status-badge">
+                <div class="status-dot"></div>
+                <span id="modelStatus">Loading...</span>
+            </div>
+        </header>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-label">Total Analyzed</div>
+                <div class="stat-value" id="statTotal">0</div>
+                <div class="stat-sub">messages processed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Threats Detected</div>
+                <div class="stat-value" style="color: var(--accent-red)" id="statThreats">0</div>
+                <div class="stat-sub">high risk flagged</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Detection Rate</div>
+                <div class="stat-value" style="color: var(--accent-amber)" id="statRate">0%</div>
+                <div class="stat-sub">of all messages</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">User Feedback</div>
+                <div class="stat-value" style="color: var(--accent-green)" id="statFeedback">0</div>
+                <div class="stat-sub">corrections received</div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="panel">
+                <div class="panel-header">
+                    <span class="panel-title">Message Analysis</span>
+                </div>
+                <div class="panel-body">
+                    <div class="input-group">
+                        <label>Message Content</label>
+                        <textarea id="msgInput" placeholder="Paste a suspicious message here..."></textarea>
+                    </div>
+                    <div class="input-row" style="margin-bottom: 16px">
+                        <div class="input-group" style="margin-bottom: 0">
+                            <label>Platform</label>
+                            <select id="platformSelect">
+                                <option value="sms">SMS</option>
+                                <option value="email">Email</option>
+                                <option value="whatsapp">WhatsApp</option>
+                                <option value="social">Social Media</option>
+                            </select>
+                        </div>
+                        <div class="input-group" style="margin-bottom: 0">
+                            <label>Sender</label>
+                            <input type="text" id="senderInput" placeholder="Unknown sender">
+                        </div>
+                    </div>
+                    <button class="btn-analyze" id="btnAnalyze" onclick="analyzeMessage()">
+                        Analyze Message
+                    </button>
+                    <div class="loading-spinner" id="spinner"></div>
+
+                    <div class="result-area" id="resultArea">
+                        <div
+                            style="margin-top: 24px; display: flex; align-items: center; justify-content: space-between;">
+                            <div>
+                                <div class="score-display" id="riskScore">0%</div>
+                                <div class="score-label">Composite Risk Score</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div class="verdict-badge" id="verdictBadge">SAFE</div>
+                                <div>
+                                    <span class="action-badge" id="actionBadge">ALLOW</span>
+                                    <span class="model-badge" id="modelBadge">rule_based</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="risk-meter">
+                            <div class="risk-meter-fill" id="riskMeter" style="width: 0%"></div>
+                        </div>
+
+                        <div class="breakdown-grid" id="breakdownGrid"></div>
+
+                        <div class="feedback-row">
+                            onclick="sendFeedback('confirm_spam')">
+                            Confirm Spam-Scam
+                            </button>
+                            <button class="btn-feedback safe" id="btnMarkSafe" onclick="sendFeedback('mark_safe')">
+                                Mark Safe
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <span class="panel-title">Intelligence Report</span>
+                </div>
+                <div class="panel-body">
+                    <div class="tab-bar">
+                        <button class="tab-btn active" onclick="switchTab('explanation')">Explanation</button>
+                        <button class="tab-btn" onclick="switchTab('containment')">Containment</button>
+                        <button class="tab-btn" onclick="switchTab('rl')">RL Decision</button>
+                    </div>
+
+                    <div class="tab-content active" id="tab-explanation">
+                        <div id="explanationContent">
+                            <div class="empty-state">Analyze a message to see the intelligence report</div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="tab-containment">
+                        <div id="containmentContent">
+                            <div class="empty-state">No containment data yet</div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="tab-rl">
+                        <div id="rlContent">
+                            <div class="empty-state">No RL decision data yet</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <span class="panel-title">Campaign Radar</span>
+                    <button class="tab-btn" onclick="loadCampaigns()"
+                        style="padding: 4px 12px; font-size: 11px; background: var(--bg-glass); border: 1px solid var(--border); border-radius: 6px;">Refresh</button>
+                </div>
+                <div class="panel-body">
+                    <div id="campaignContent">
+                        <div class="empty-state">No active campaigns detected</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <span class="panel-title">Recent History</span>
+                    <button class="tab-btn" onclick="loadHistory()"
+                        style="padding: 4px 12px; font-size: 11px; background: var(--bg-glass); border: 1px solid var(--border); border-radius: 6px;">Refresh</button>
+                </div>
+                <div class="panel-body">
+                    <div class="history-list" id="historyList">
+                        <div class="empty-state">No analysis history yet</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let lastResult = null;
+
+
+        async function analyzeMessage() {
+            const text = document.getElementById("msgInput").value.trim();
+            if (!text) return;
+
+            const platform = document.getElementById("platformSelect").value;
+            const sender = document.getElementById("senderInput").value.trim() || "unknown";
+
+            const btn = document.getElementById("btnAnalyze");
+            const spinner = document.getElementById("spinner");
+            btn.disabled = true;
+            btn.textContent = "Analyzing...";
+            spinner.style.display = "block";
+
+            try {
+                const resp = await fetch("/analyze", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ text, platform, sender })
+                });
+                const data = await resp.json();
+                lastResult = data;
+                renderResult(data);
+                loadStats();
+                loadHistory();
+            } catch (err) {
+                console.error(err);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Analyze Message";
+                spinner.style.display = "none";
+            }
+        }
+
+        function renderResult(data) {
+            document.getElementById("resultArea").classList.add("active");
+
+            const pct = Math.round(data.risk_score * 100);
+            document.getElementById("riskScore").textContent = pct + "%";
+
+            const meter = document.getElementById("riskMeter");
+            meter.style.width = pct + "%";
+            if (pct > 65) meter.style.background = "var(--gradient-danger)";
+            else if (pct > 35) meter.style.background = "linear-gradient(90deg, var(--accent-amber), var(--accent-red))";
+            else meter.style.background = "var(--gradient-safe)";
+
+            const badge = document.getElementById("verdictBadge");
+            badge.textContent = data.severity;
+            badge.className = "verdict-badge verdict-" + data.severity;
+
+            const actionBadge = document.getElementById("actionBadge");
+            actionBadge.textContent = data.action;
+            actionBadge.className = "action-badge action-" + data.action;
+
+            document.getElementById("modelBadge").textContent = data.model_type;
+
+            const bd = data.breakdown;
+            const grid = document.getElementById("breakdownGrid");
+            grid.innerHTML = [
+                { label: "NLP Analysis", value: bd.nlp, color: "var(--accent-purple)" },
+                { label: "URL Risk", value: bd.url, color: "var(--accent-red)" },
+                { label: "Sender Risk", value: bd.sender, color: "var(--accent-amber)" },
+                { label: "Campaign Risk", value: bd.campaign, color: "var(--accent-cyan)" },
+                { label: "Context Score", value: bd.context, color: "var(--accent-blue)" }
+            ].map(b => `
+                <div class="breakdown-item">
+                    <div class="breakdown-label">${b.label}</div>
+                    <div class="breakdown-value" style="color: ${b.color}">${Math.round(b.value * 100)}%</div>
+                </div>
+            `).join("");
+
+            renderExplanation(data.explanation);
+            renderContainment(data.containment);
+            renderRL(data.rl_decision);
+
+            document.getElementById("btnConfirmScam").disabled = false;
+            document.getElementById("btnMarkSafe").disabled = false;
+        }
+
+        function renderExplanation(exp) {
+            const el = document.getElementById("explanationContent");
+            if (!exp || !exp.reasons || exp.reasons.length === 0) {
+                el.innerHTML = '<div class="empty-state">No significant signals detected</div>';
+                return;
+            }
+
+            let html = `<p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;">${exp.summary}</p>`;
+            html += '<ul class="reason-list">';
+            exp.reasons.forEach(r => {
+                const catClass = "cat-" + r.category;
+                html += `<li class="reason-item">
+                    <span class="reason-category ${catClass}">${r.category.replace("_", " ")}</span>
+                    <span>${r.detail}</span>
+                </li>`;
+            });
+            html += "</ul>";
+
+            el.innerHTML = html;
+        }
+
+        function renderContainment(cont) {
+            const el = document.getElementById("containmentContent");
+            if (!cont) {
+                el.innerHTML = '<div class="empty-state">No containment data</div>';
+                return;
+            }
+
+            let html = '<h4 style="font-size:13px; margin-bottom:12px; color:var(--text-secondary);">Recommended Actions</h4>';
+            html += '<ul class="containment-list">';
+            cont.containment_actions.forEach(a => {
+                html += `<li class="containment-item priority-${a.priority}">
+                    <strong style="text-transform:uppercase; font-size:11px; letter-spacing:0.5px;">${a.action.replace(/_/g, " ")}</strong>
+                    <div style="margin-top:4px; color:var(--text-muted);">${a.reason}</div>
+                </li>`;
+            });
+            html += "</ul>";
+
+            if (cont.user_guidance && cont.user_guidance.length > 0) {
+                html += '<h4 style="font-size:13px; margin:16px 0 12px; color:var(--text-secondary);">User Guidance</h4>';
+                cont.user_guidance.forEach(g => {
+                    html += `<div class="guidance-item">${g}</div>`;
+                });
+            }
+
+            el.innerHTML = html;
+        }
+
+        function renderRL(rl) {
+            const el = document.getElementById("rlContent");
+            if (!rl) {
+                el.innerHTML = '<div class="empty-state">No RL data</div>';
+                return;
+            }
+
+            let html = `
+                <div class="rl-info">
+                    <div class="rl-info-title">Q-Learning Decision Engine</div>
+                    <div style="font-size:13px; margin-bottom:12px;">
+                        <strong>Selected Action:</strong>
+                        <span class="action-badge action-${rl.action}" style="margin-left:8px;">${rl.action}</span>
+                    </div>
+                    <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
+                        State: ${rl.state_key}
+                    </div>
+                    <div class="rl-info-title" style="margin-top:12px;">Q-Values (learned policy)</div>
+                    <div class="q-values">`;
+
+            if (rl.q_values) {
+                for (const [action, value] of Object.entries(rl.q_values)) {
+                    html += `<div class="q-value-item"><span>${action}</span><span>${value.toFixed(4)}</span></div>`;
+                }
+            }
+
+            html += `</div></div>
+                <p style="font-size:11px; color:var(--text-muted); margin-top:12px;">
+                    The RL agent learns from user feedback. Each confirmed spam-scam or marked-safe message
+                    updates the Q-table, gradually improving decision accuracy.
+                </p>`;
+
+            el.innerHTML = html;
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
+            event.target.classList.add("active");
+            document.getElementById("tab-" + tab).classList.add("active");
+        }
+
+        async function sendFeedback(type) {
+            if (!lastResult) return;
+
+            const btn = type === "confirm_spam"
+                ? document.getElementById("btnConfirmScam")
+                : document.getElementById("btnMarkSafe");
+
+            try {
+                btn.disabled = true;
+                document.getElementById("btnConfirmScam").disabled = true;
+                document.getElementById("btnMarkSafe").disabled = true;
+
+                await fetch("/feedback", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        message_hash: lastResult.message_hash,
+                        message_text: document.getElementById("msgInput").value.trim(),
+                        original_score: lastResult.risk_score,
+                        original_severity: lastResult.severity,
+                        feedback_type: type,
+                        rl_state_key: lastResult.rl_decision.state_key,
+                        rl_action_index: lastResult.rl_decision.action_index
+                    })
+                });
+
+                btn.textContent = "Recorded";
+                btn.style.borderColor = "var(--accent-green)";
+                btn.style.color = "var(--accent-green)";
+
+                // Live update of Q-values from backend response
+                if (result.rl_update && result.rl_update.all_q_values) {
+                    const qValues = result.rl_update.all_q_values;
+                    let qHTML = '';
+                    for (const [action, value] of Object.entries(qValues)) {
+                        qHTML += `<div class="q-value-item">
+                                     <span>${action}</span>
+                                     <span style="font-family:monospace; color:${value > 0 ? 'var(--accent-green)' : 'var(--text-muted)'}">${value.toFixed(4)}</span>
+                                   </div>`;
+                    }
+
+                    // Helper to find the container inside rlContent
+                    const rlContent = document.getElementById('rlContent');
+                    if (rlContent) {
+                        const qContainer = rlContent.querySelector('.q-values');
+                        if (qContainer) qContainer.innerHTML = qHTML;
+                    }
+                }
+
+                loadStats();
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function loadStats() {
+            try {
+                const resp = await fetch("/dashboard/stats");
+                const data = await resp.json();
+                document.getElementById("statTotal").textContent = data.total_analyzed;
+                document.getElementById("statThreats").textContent = data.scams_detected;
+                document.getElementById("statRate").textContent = data.detection_rate + "%";
+                document.getElementById("statFeedback").textContent = data.feedback_received;
+            } catch (err) { }
+        }
+
+        async function loadHistory() {
+            try {
+                const resp = await fetch("/history?limit=20");
+                const data = await resp.json();
+                const el = document.getElementById("historyList");
+
+                if (!data || data.length === 0) {
+                    el.innerHTML = '<div class="empty-state">No analysis history yet</div>';
+                    return;
+                }
+
+                el.innerHTML = data.map(item => {
+                    const scoreColor = item.risk_score > 0.65 ? "var(--accent-red)"
+                        : item.risk_score > 0.35 ? "var(--accent-amber)" : "var(--accent-green)";
+                    const time = new Date(item.timestamp * 1000).toLocaleTimeString();
+                    return `
+                        <div class="history-item">
+                            <div class="history-message">${escapeHtml(item.message_text)}</div>
+                            <div class="history-meta">
+                                <span class="history-score" style="color:${scoreColor}; background: ${scoreColor}15;">
+                                    ${Math.round(item.risk_score * 100)}%
+                                </span>
+                                <span style="color:var(--text-muted)">${item.severity}</span>
+                                <span style="color:var(--text-muted)">${item.platform}</span>
+                                <span style="color:var(--text-muted); margin-left:auto">${time}</span>
+                            </div>
+                        </div>`;
+                }).join("");
+            } catch (err) { }
+        }
+
+        async function loadCampaigns() {
+            try {
+                const resp = await fetch("/campaigns");
+                const data = await resp.json();
+                const el = document.getElementById("campaignContent");
+
+                if (!data.campaigns || data.campaigns.length === 0) {
+                    el.innerHTML = '<div class="empty-state">No active campaigns detected. Send multiple similar spam messages to see campaign clustering in action.</div>';
+                    return;
+                }
+
+                el.innerHTML = data.campaigns.map(c => `
+                    <div class="campaign-card">
+                        <div class="campaign-header">
+                            <span class="campaign-title">${c.campaign_id}</span>
+                            <span class="verdict-badge verdict-${c.risk_level}" style="padding:4px 12px; font-size:11px;">${c.risk_level}</span>
+                        </div>
+                        <div class="campaign-meta">
+                            ${c.cluster_size} linked messages &middot;
+                            ${c.unique_senders} unique senders
+                            ${c.domains.length ? " &middot; domains: " + c.domains.join(", ") : ""}
+                        </div>
+                    </div>`).join("");
+            } catch (err) { }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        document.getElementById("msgInput").addEventListener("keydown", function (e) {
+            if (e.ctrlKey && e.key === "Enter") analyzeMessage();
+        });
+
+        loadStats();
+        loadHistory();
+        loadCampaigns();
+        document.getElementById("modelStatus").textContent = "System Active";
+    </script>
+</body>
+
+</html>

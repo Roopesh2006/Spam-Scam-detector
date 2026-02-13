@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pydantic
+transformers
+torch
+networkx
+textstat
+nltk
+numpy
+pandas
+scikit-learn
